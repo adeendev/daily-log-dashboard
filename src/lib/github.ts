@@ -1,12 +1,9 @@
+import { promises as fs } from "fs"
+import path from "path"
+
 export async function fetchDevlog(): Promise<string> {
-  const res = await fetch(
-    "https://raw.githubusercontent.com/adeendev/Daily-log/main/devlog.md",
-    { next: { revalidate: 3600 } }
-  )
-
-  if (!res.ok) throw new Error("Failed to fetch devlog.md")
-
-  return res.text()
+  const filePath = path.join(process.cwd(), "devlog.md")
+  return fs.readFile(filePath, "utf-8")
 }
 
 export interface DevlogEntry {

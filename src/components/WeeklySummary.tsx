@@ -21,7 +21,7 @@ export default function WeeklySummary() {
 
   return (
     <section className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5">
-      <h2 className="text-lg font-bold mb-3 text-amber-400">Weekly Recap</h2>
+      <h2 className="text-lg font-bold mb-3 text-sky-400">Weekly Recap</h2>
       {loading ? (
         <div className="flex gap-1">
           <span className="h-2 w-2 bg-zinc-600 rounded-full animate-bounce [animation-delay:0ms]" />

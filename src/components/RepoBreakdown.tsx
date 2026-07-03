@@ -32,7 +32,7 @@ export default function RepoBreakdown({
   if (repos.length === 0) {
     return (
       <section>
-        <h2 className="text-lg font-bold mb-4 text-amber-400">
+        <h2 className="text-lg font-bold mb-4 text-sky-400">
           Repo Breakdown
         </h2>
         <p className="text-sm text-zinc-500">No data for this period.</p>
@@ -45,17 +45,17 @@ export default function RepoBreakdown({
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-bold text-amber-400">Repo Breakdown</h2>
+        <h2 className="text-lg font-bold text-sky-400">Repo Breakdown</h2>
         <div className="flex gap-1 text-xs font-mono">
           <button
             onClick={() => setRange("week")}
-            className={`px-2 py-1 rounded ${range === "week" ? "bg-amber-400/20 text-amber-400" : "text-zinc-500 hover:text-zinc-300"}`}
+            className={`px-2 py-1 rounded ${range === "week" ? "bg-sky-400/20 text-sky-400" : "text-zinc-500 hover:text-zinc-300"}`}
           >
             week
           </button>
           <button
             onClick={() => setRange("month")}
-            className={`px-2 py-1 rounded ${range === "month" ? "bg-amber-400/20 text-amber-400" : "text-zinc-500 hover:text-zinc-300"}`}
+            className={`px-2 py-1 rounded ${range === "month" ? "bg-sky-400/20 text-sky-400" : "text-zinc-500 hover:text-zinc-300"}`}
           >
             month
           </button>
@@ -70,7 +70,7 @@ export default function RepoBreakdown({
             </div>
             <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-amber-500 rounded-full transition-all duration-500"
+                className="h-full bg-sky-500 rounded-full transition-all duration-500"
                 style={{ width: `${(count / maxCount) * 100}%` }}
               />
             </div>

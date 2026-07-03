@@ -48,7 +48,7 @@ export default function StreakCounter({
   return (
     <div className="flex gap-8">
       <div>
-        <p className="text-3xl font-bold text-amber-400">{currentStreak}</p>
+        <p className="text-3xl font-bold text-sky-400">{currentStreak}</p>
         <p className="text-xs text-zinc-500 font-mono">current streak</p>
       </div>
       <div>
