@@ -8,6 +8,18 @@ interface GitHubFileResponse {
 
 export async function POST(request: Request) {
   try {
+    if (process.env.CRON_SECRET) {
+      const origin = request.headers.get("origin") || ""
+      const host = request.headers.get("host") || ""
+      const isSameOrigin = origin.includes(host) || !origin
+      if (!isSameOrigin) {
+        const auth = request.headers.get("authorization")
+        if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
+          return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+        }
+      }
+    }
+
     const token = process.env.GITHUB_TOKEN
     if (!token) {
       return NextResponse.json(
